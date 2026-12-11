@@ -545,7 +545,9 @@ async function mondayQuery(query){
   const token=MONDAY_TOKEN||localStorage.getItem('rpm_monday_token')||'';
   if(!token){toast('No API token — open Settings to connect','error');return null;}
   try{
-    const res=await fetch('https://api.monday.com/v2',{
+    // Same-origin proxy — Monday no longer sends an Access-Control-Allow-Origin
+    // header, so a direct api.monday.com call is blocked by the browser.
+    const res=await fetch('/api/monday',{
       method:'POST',
       headers:{'Content-Type':'application/json','Authorization':token,'API-Version':'2024-01'},
       body:JSON.stringify({query})

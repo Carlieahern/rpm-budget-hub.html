@@ -1429,8 +1429,13 @@ async function navTile(name,go){
   go();
 }
 
+// Goes through our own /api/monday route, not api.monday.com directly: Monday no
+// longer sends an Access-Control-Allow-Origin header, so the browser blocks the
+// direct call and nothing that needs the board can load.
+const MONDAY_API = '/api/monday';
+
 async function mondayQuery(query) {
-  const res = await fetch('https://api.monday.com/v2', {
+  const res = await fetch(MONDAY_API, {
     method: 'POST',
     headers: { 'Content-Type': 'application/json', 'Authorization': apiToken, 'API-Version': '2024-01' },
     body: JSON.stringify({ query })
@@ -3257,7 +3262,7 @@ async function testSettingsConnection(){
   const el=document.getElementById('settings-test-result');
   el.textContent='Testing...';el.style.color='var(--text2)';
   try{
-    const res=await fetch('https://api.monday.com/v2',{method:'POST',headers:{'Content-Type':'application/json','Authorization':tokenToTest,'API-Version':'2024-01'},body:JSON.stringify({query:'{ me { name } }'})});
+    const res=await fetch(MONDAY_API,{method:'POST',headers:{'Content-Type':'application/json','Authorization':tokenToTest,'API-Version':'2024-01'},body:JSON.stringify({query:'{ me { name } }'})});
     const data=await res.json();
     if(data.data?.me?.name){el.textContent='✓ Connected as '+data.data.me.name;el.style.color='var(--green)';}
     else{el.textContent='✗ Invalid token';el.style.color='var(--red)';}
