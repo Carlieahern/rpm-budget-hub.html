@@ -480,7 +480,10 @@ tr.selected td{background:rgba(184,115,51,.05);}
 // ║  2. Copy your Personal API Token                                ║
 // ║  3. Replace the value below and save the file to GitHub         ║
 // ╚══════════════════════════════════════════════════════════════════╝
-const MONDAY_API_TOKEN = 'eyJhbGciOiJIUzI1NiJ9.eyJ0aWQiOjYzODMwNTU0NywiYWFpIjoxMSwidWlkIjozMDU1NzM0OCwiaWFkIjoiMjAyNi0wMy0yNlQxNzo0NDowMS4wMDBaIiwicGVyIjoibWU6d3JpdGUiLCJhY3RpZCI6NzI1NTc5MCwicmduIjoidXNlMSJ9.KInntwsV13u5Wi0WpeBrksAUbQxZ57Ol15wX9dtlkIQ';
+// Not the real token — see the same note in index.html. The real one is the Vercel
+// env var MONDAY_API_TOKEN, read server-side by api/monday.js and api/upload.js.
+// Never paste a real Monday token here: this file is publicly readable.
+const MONDAY_API_TOKEN = 'server';
 
 // ── MONDAY CONFIG ──
 const CONFIG_BOARD = '18413190457';

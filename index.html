@@ -910,7 +910,11 @@ function checkDuplicateCode(){
 // CONFIG
 // ============================================================
 const BOARD_ID = '9029568429';
-const HARDCODED_TOKEN = 'eyJhbGciOiJIUzI1NiJ9.eyJ0aWQiOjYzODMwNTU0NywiYWFpIjoxMSwidWlkIjozMDU1NzM0OCwiaWFkIjoiMjAyNi0wMy0yNlQxNzo0NDowMS4wMDBaIiwicGVyIjoibWU6d3JpdGUiLCJhY3RpZCI6NzI1NTc5MCwicmduIjoidXNlMSJ9.KInntwsV13u5Wi0WpeBrksAUbQxZ57Ol15wX9dtlkIQ';
+// Not the real token — the real one lives in the Vercel env var MONDAY_API_TOKEN
+// and is only ever read server-side by api/monday.js. "server" tells that route to
+// use it. Anything else (a token typed into Settings) is forwarded as-is instead.
+// Never paste a real Monday token here: this file is publicly readable.
+const HARDCODED_TOKEN = 'server';
 const TOKEN_KEY = 'rpm_monday_token';
 const YEARS = [2027, 2028];
 

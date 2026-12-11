@@ -13,9 +13,18 @@ export default async function handler(req, res) {
     return;
   }
 
-  const authHeader = req.headers['authorization'] || req.headers['Authorization'];
+  // The apps send the literal string "server" to mean "use the token held here".
+  // That keeps the real token out of the public HTML entirely. A caller that sends
+  // a genuine token (Settings > test a different token) still overrides it.
+  const incoming = req.headers['authorization'] || req.headers['Authorization'];
+  const authHeader = (!incoming || incoming === 'server')
+    ? process.env.MONDAY_API_TOKEN
+    : incoming;
+
   if (!authHeader) {
-    res.status(401).json({ error: 'Missing Authorization header' });
+    res.status(500).json({
+      errors: [{ message: 'MONDAY_API_TOKEN is not set on the server. Add it in Vercel > Project Settings > Environment Variables, then redeploy.' }],
+    });
     return;
   }
 

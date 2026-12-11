@@ -6,9 +6,15 @@ export default async function handler(req, res) {
     return;
   }
 
-  const authHeader = req.headers['authorization'] || req.headers['Authorization'];
+  // "server" means use the token held here rather than one from the page — see
+  // api/monday.js for the same convention.
+  const incoming = req.headers['authorization'] || req.headers['Authorization'];
+  const authHeader = (!incoming || incoming === 'server')
+    ? process.env.MONDAY_API_TOKEN
+    : incoming;
+
   if (!authHeader) {
-    res.status(401).json({ error: 'Missing Authorization header' });
+    res.status(500).json({ error: 'MONDAY_API_TOKEN is not set on the server.' });
     return;
   }
 
